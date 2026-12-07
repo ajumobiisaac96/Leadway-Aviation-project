@@ -1,0 +1,1468 @@
+/* =========================================================
+   FT PLANE - Landing page styles
+   Colours used:
+     Blue (main)      #313EF7
+     Dark navy        #010223
+     Dark text        #030522
+     Heading text     #011736
+     Light grey text  #AEB5BF
+   The design is 1440px wide. The content sits in a 1200px box.
+   ========================================================= */
+
+/* ---------- Basic reset ---------- */
+html {
+  scroll-behavior: smooth;   /* gentle scroll when you click "Blog" */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #030522;
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;   /* pictures never get wider than the screen */
+  height: auto;      /* ...and keep their shape when they shrink */
+}
+
+/* Grey box shown behind photos (you only see it while the photo is missing) */
+.photo {
+  background-color: #e5e7eb;
+}
+
+/* The 1200px wide centre box used by most sections */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Big section headings, e.g. "Our Features" */
+.section-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+  text-align: center;
+  color: #011736;
+}
+
+/* Blue "Book Now" button */
+.btn-blue {
+  display: block;
+  width: 200px;
+  padding: 14px 0;
+  border-radius: 56px;
+  background-color: #313ef7;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+  box-shadow: 0 10px 7px rgba(16, 16, 16, 0.18);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 810px;
+  /* dark blue background with a soft glow in the middle + world map */
+  background-color: #010223;
+  background-image: url("../images/hero-map.png"),
+                    radial-gradient(circle at 50% 60%, #1f2058 0%, #010223 65%);
+  background-repeat: no-repeat;
+  background-position: 64px 90px, center;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  height: 88px;
+  padding: 0 120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.nav-links {
+  width: 443px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-links a {
+  font-size: 16px;
+  font-weight: 500;
+  padding-bottom: 6px;
+}
+
+.nav-links a.active {
+  color: #313ef7;
+  border-bottom: 2px solid #313ef7;
+}
+
+.nav-button {
+  width: 147px;
+  text-align: center;
+  height: 48px;
+  line-height: 46px;
+  border: 1px solid #ffffff;
+  border-radius: 56px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Hero content ---------- */
+/* Big outlined word "AVIATION" */
+.hero-word {
+  position: absolute;
+  top: 119px;
+  left: 0;
+  width: 100%;
+  font-size: 144px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 55px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);   /* outline only */
+}
+
+.hero-plane {
+  position: relative;            /* sits on top of the big word */
+  height: 398px;
+  margin: 40px auto 0;           /* 40px below the navbar */
+}
+
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 72px;
+  text-transform: capitalize;
+}
+
+.hero-text {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* =========================================================
+   BOOKING CARD
+   ========================================================= */
+.booking {
+  margin-top: -139px;            /* pulls the card up so it overlaps the hero */
+  position: relative;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  width: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.tab {
+  flex: 1;
+  padding: 16px 20px;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.tab-active {
+  background-color: #313ef7;
+  color: #ffffff;
+  font-weight: 700;
+  border-bottom: none;
+  border-top-left-radius: 20px;
+}
+
+.tab-middle {
+  font-weight: 600;
+  border-right: 1px solid #e5e7eb;   /* little divider line */
+}
+
+.tab-last {
+  font-weight: 500;
+  border-top-right-radius: 30px;
+}
+
+/* ---------- White card ---------- */
+.booking-card {
+  background-color: #ffffff;
+  padding: 40px 70px;
+  border-radius: 0 20px 20px 20px;  /* top-left corner is square */
+  box-shadow: 0 100px 100px rgba(1, 23, 54, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.booking-items {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.booking-item {
+  display: flex;
+  gap: 8px;
+}
+
+.booking-label {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.booking-hint {
+  font-size: 16px;
+  line-height: 28px;
+  color: #aeb5bf;
+}
+
+
+/* =========================================================
+   OUR FEATURES
+   ========================================================= */
+.features {
+  margin-top: 100px;
+}
+
+.feature-list {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.feature-card {
+  position: relative;
+  width: 282px;
+  padding: 42px 21px;
+  background-color: #ffffff;
+  border-radius: 185px;
+  box-shadow: 0 100px 100px rgba(1, 23, 54, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: center;
+}
+
+/* Cards 1 and 3 are 30px lower */
+.feature-card.low {
+  margin-top: 30px;
+}
+
+/* Faint blue circle behind the icon */
+.feature-circle {
+  position: absolute;
+  top: 28px;
+  left: 106px;
+}
+
+.feature-card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  padding: 0 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(3, 5, 34, 0.65);
+}
+
+
+/* =========================================================
+   LET'S FLY
+   ========================================================= */
+.lets-fly {
+  margin-top: 100px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.lets-fly-text {
+  width: 588px;
+}
+
+/* "Let's Fly" with a dashed line after it */
+.small-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #313ef7;
+}
+
+.small-label::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed #d1d5db;
+}
+
+.lets-fly-text h2 {
+  margin-top: 12px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.dot-list {
+  width: 560px;
+  margin-top: 44px;
+}
+
+.dot-list li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 11px;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+/* Blue dot before each item */
+.dot-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #313ef7;
+}
+
+.lets-fly-text .btn-blue {
+  margin-top: 40px;
+}
+
+
+/* =========================================================
+   BOOK POPULAR FLIGHT TICKETS
+   ========================================================= */
+.tickets {
+  margin-top: 100px;
+  height: 665px;
+  padding: 50px 165px;
+  background-color: #010223;
+}
+
+.tickets-inner {
+  display: flex;
+  align-items: center;
+}
+
+.tickets-left {
+  width: 496px;
+  margin-right: 100px;
+}
+
+.tickets-left h2 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.6px;
+  color: #ffffff;
+}
+
+.tickets-left p {
+  margin-top: 16px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Ticket stack ---------- */
+.ticket-stack {
+  position: relative;
+  width: 450px;
+  height: 565px;
+}
+
+.ticket-shadow {
+  position: absolute;
+}
+
+.ticket-shadow.one   { top: 20px; left: 20px; }
+.ticket-shadow.two   { top: 40px; left: 40px; }
+.ticket-shadow.three { top: 60px; left: 60px; }
+
+.ticket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 390px;
+  height: 505px;
+}
+
+.ticket-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ticket-content {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  width: 330px;
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ticket-badge {
+  padding: 8px 10px;
+  border-radius: 49px;
+  background-color: rgba(49, 62, 247, 0.1);
+  color: #313ef7;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ticket-route {
+  width: 92px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ticket-count {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ticket-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ticket-row div {
+  flex: 1;
+}
+
+.ticket-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #9ca3af;
+  margin-bottom: 5px;
+}
+
+.ticket-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.ticket-dash {
+  position: absolute;
+  top: 358px;
+  left: 17px;
+}
+
+.ticket-barcode {
+  position: absolute;
+  top: 405px;
+  left: 17px;
+}
+
+/* ---------- Slider dots + arrows ---------- */
+.ticket-controls {
+  height: 505px;
+  margin-left: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-dots {
+  width: 10px;
+  height: 220px;
+}
+
+.slider-buttons {
+  width: 40px;
+  height: 91px;
+  position: relative;
+}
+
+/* The "next" picture includes its shadow, so it is bigger than 40px */
+.next-wrap {
+  position: absolute;
+  top: 51px;
+  left: 0;
+}
+
+.btn-next-img {
+  position: absolute;
+  top: -4px;
+  left: -14px;
+  max-width: none;
+}
+
+
+/* =========================================================
+   BEST TRAVELERS
+   ========================================================= */
+.travelers {
+  margin-top: 100px;
+}
+
+.traveler-list {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.traveler-card {
+  width: 282px;
+  height: 420px;
+  padding-bottom: 40px;
+  background-color: #ffffff;
+  border-radius: 213px;
+  box-shadow: 0 100px 100px rgba(1, 23, 54, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.traveler-bg {
+  margin-bottom: -20px;          /* avatar overlaps the picture a little */
+}
+
+.traveler-card h3 {
+  margin-top: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #011736;
+}
+
+.traveler-card p {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #aeb5bf;
+}
+
+.traveler-card p.first-handle {
+  color: #979797;
+}
+
+
+/* =========================================================
+   CUSTOMER FEEDBACK
+   ========================================================= */
+.feedback {
+  margin-top: 100px;
+}
+
+.section-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #313ef7;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.feedback-content {
+  margin-top: 60px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.feedback-map {
+  margin-top: 85px;
+}
+
+.feedback-right {
+  width: 500px;
+}
+
+.feedback-card {
+  height: 408px;
+  padding: 30px 21px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(1, 23, 54, 0.08);
+}
+
+.feedback-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+}
+
+.feedback-person img {
+  border-radius: 50%;
+}
+
+.feedback-person h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #011736;
+}
+
+.stars {
+  color: #ff9800;
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+.feedback-text {
+  margin-top: 12px;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 34px;
+  color: #030522;
+}
+
+.feedback-buttons {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.round-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 32px;
+  line-height: 46px;
+  text-align: center;
+}
+
+.round-btn.light {
+  background-color: rgba(49, 62, 247, 0.15);
+  color: #030522;
+}
+
+.round-btn.blue {
+  background-color: #313ef7;
+  color: #ffffff;
+  box-shadow: 0 10px 15px rgba(49, 62, 247, 0.3);
+}
+
+
+/* =========================================================
+   MAKE MEMORIES
+   ========================================================= */
+.memories {
+  margin-top: 100px;
+}
+
+.memory-list {
+  margin-top: 40px;
+  height: 440px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.memory-list img {
+  width: 262px;
+  height: 390px;
+  border-radius: 131px;          /* pill shape */
+}
+
+/* Pictures 2 and 4 are 50px lower */
+.memory-list img.low {
+  margin-top: 50px;
+}
+
+
+/* =========================================================
+   LATEST NEWS
+   ========================================================= */
+.news {
+  margin-top: 100px;
+  padding-top: 27px;
+  text-align: center;
+}
+
+.news-pill {
+  display: inline-block;
+  width: 144px;
+  height: 45px;
+  line-height: 45px;
+  border-radius: 30px;
+  background-color: #010223;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+}
+
+.news-pill img {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+
+.news-title {
+  width: 534px;
+  margin: 17px auto 0;
+  line-height: 60px;
+}
+
+.news-box {
+  width: 98%;
+  max-width: 1414px;
+  margin: 78px auto 0;
+  padding: 32px 49px 30px;
+  background-color: #f2f0f0;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.news-card {
+  width: 287px;
+  font-family: 'Inter', sans-serif;
+  color: #333333;
+}
+
+.news-card img {
+  width: 287px;
+  height: 356px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.news-card h3 {
+  width: 262px;
+  padding-left: 3px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* Small blue category tag, e.g. "AIRCRAFT" */
+.news-category {
+  margin-top: 24px;
+  padding-left: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #313ef7;
+}
+
+.news-card h3 a:hover,
+.featured-story h3 a:hover {
+  color: #313ef7;
+}
+
+.news-desc {
+  margin-top: 10px;
+  padding-left: 3px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #666666;
+}
+
+.news-date {
+  margin-top: 16px;
+  padding-left: 3px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 12px;
+  padding-left: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #313ef7;
+}
+
+/* ---------- Featured story (big card above the news) ---------- */
+.featured-story {
+  width: 90%;
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding: 32px;
+  background-color: #f2f0f0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  text-align: left;
+}
+
+.featured-story img {
+  width: 560px;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.featured-text {
+  flex: 1;
+  font-family: 'Inter', sans-serif;
+}
+
+.featured-text .news-category {
+  margin-top: 0;
+}
+
+.featured-text h3 {
+  margin-top: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #011736;
+}
+
+.featured-text .news-desc {
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.featured-text .btn-blue {
+  margin-top: 24px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  margin-top: 100px;
+  height: 469px;
+  padding-top: 103px;
+  background-color: #010223;
+  background-image: url("../images/footer-map.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  color: #ffffff;
+}
+
+.footer-top {
+  display: flex;
+  height: 264px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.footer-brand {
+  width: 492px;
+}
+
+.footer-brand p {
+  width: 290px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.socials {
+  margin-top: 24px;
+  display: flex;
+  gap: 18px;
+}
+
+.socials img {
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.footer-column {
+  width: 292px;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-column:last-child {
+  width: auto;
+}
+
+.footer-column h4 {
+  white-space: nowrap;
+  margin-top: 4px;
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.footer-column a,
+.footer-column p {
+  margin-bottom: 20px;
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.copyright {
+  margin-top: 40px;
+  font-size: 14px;
+  font-weight: 300;
+  text-align: center;
+}
+
+
+/* =========================================================
+   RESPONSIVE: TABLETS AND SMALL LAPTOPS (1200px and below)
+   ========================================================= */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-right {
+    gap: 24px;
+  }
+
+  .nav-links {
+    width: auto;
+    gap: 24px;
+  }
+
+  .hero-word {
+    font-size: 100px;
+    letter-spacing: 30px;
+  }
+
+  .hero-plane {
+    height: auto;
+    width: 90%;
+  }
+
+  /* Cards go into 2 columns */
+  .feature-list,
+  .traveler-list,
+  .memory-list,
+  .news-box {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    height: auto;
+  }
+
+  .feature-card.low,
+  .memory-list img.low {
+    margin-top: 0;
+  }
+
+  .lets-fly,
+  .feedback-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .lets-fly-text,
+  .dot-list,
+  .feedback-right {
+    width: 100%;
+    max-width: 588px;
+  }
+
+  .feedback-map {
+    margin-top: 0;
+  }
+
+  .tickets {
+    height: auto;
+    padding: 50px 5%;
+  }
+
+  .tickets-inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .tickets-left {
+    width: 100%;
+    max-width: 496px;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .tickets-left img {
+    margin: 0 auto;
+  }
+
+  .ticket-controls {
+    display: none;
+  }
+
+  .footer {
+    height: auto;
+    padding-bottom: 30px;
+  }
+
+  .footer-top {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 30px;
+  }
+
+  .footer-brand,
+  .footer-column {
+    width: 45%;
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE: PHONES (768px and below)
+   ========================================================= */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 28px;
+  }
+
+  /* Navbar: logo on top, links underneath */
+  .navbar {
+    height: auto;
+    padding: 20px 5%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-links {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .hero {
+    height: auto;
+    padding-bottom: 180px;
+  }
+
+  /* hide the big faint word on phones (it would cover the menu) */
+  .hero-word {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 30px;
+    line-height: 1.3;
+    padding: 0 5%;
+  }
+
+  .hero-text {
+    padding: 0 5%;
+  }
+
+  /* Booking card */
+  .booking {
+    margin-top: -140px;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tab {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .booking-card {
+    padding: 30px 20px;
+  }
+
+  .booking-items {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .booking-item {
+    width: 100%;
+  }
+
+  /* One card per row */
+  .feature-card,
+  .traveler-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .traveler-bg {
+    width: 100%;
+    height: auto;
+  }
+
+  .lets-fly-text h2,
+  .tickets-left h2 {
+    font-size: 26px;
+  }
+
+  /* Ticket: hide the faded copies and shrink it a little */
+  .ticket-shadow {
+    display: none;
+  }
+
+  .ticket-stack {
+    width: 390px;
+    height: 505px;
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin: 0 auto -75px;
+  }
+
+  .feedback-card {
+    height: auto;
+  }
+
+  .feedback-text {
+    font-size: 16px;
+    line-height: 30px;
+  }
+
+  .news-title {
+    width: 100%;
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .news-box {
+    padding: 24px 5%;
+  }
+
+  .news-card,
+  .news-card img,
+  .news-card h3 {
+    width: 100%;
+  }
+
+  .news-card img {
+    height: 300px;
+  }
+
+  .footer-brand,
+  .footer-column {
+    width: 100%;
+  }
+
+  .footer-brand p {
+    width: 100%;
+  }
+}
+
+
+/* =========================================================
+   WHITE NAVBAR (used on the article pages)
+   ========================================================= */
+.navbar-light {
+  background-color: #ffffff;
+}
+
+.navbar-light .logo {
+  color: #030522;
+}
+
+/* turns the white logo dark */
+.navbar-light .logo img {
+  filter: invert(1);
+}
+
+.navbar-light .nav-links a {
+  color: #030522;
+}
+
+.navbar-light .nav-links a.active {
+  color: #313ef7;
+}
+
+.navbar-light .nav-button {
+  border-color: #030522;
+  color: #030522;
+}
+
+
+/* =========================================================
+   ARTICLE PAGE (from the blog page design)
+   ========================================================= */
+.article-page {
+  background-color: #eaeaea;
+  padding: 40px 0 60px;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+/* Title area */
+.article-top,
+.page-banner {
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #313ef7;
+}
+
+.article-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #030522;
+}
+
+.article-top h1,
+.page-banner h1 {
+  max-width: 640px;
+  margin: 8px auto 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 52px;
+  color: #333333;
+}
+
+.article-meta {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #666666;
+}
+
+.article-meta strong {
+  color: #333333;
+}
+
+.article-summary {
+  max-width: 790px;
+  margin: 12px auto 0;
+  font-size: 20px;
+  line-height: 29px;
+  color: #555555;
+}
+
+/* Big picture under the title */
+.article-hero {
+  width: 90%;
+  max-width: 1240px;
+  margin: 70px auto 0;
+}
+
+/* The article text column */
+.article-body {
+  width: 90%;
+  max-width: 720px;
+  margin: 60px auto 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 22px;
+  color: #666666;
+}
+
+.article-body p {
+  margin-bottom: 16px;
+}
+
+.article-body .article-intro {
+  margin-bottom: 40px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 29px;
+  color: #555555;
+}
+
+.article-body h2 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  font-size: 26px;
+  font-weight: 400;
+  color: #333333;
+}
+
+.article-body h3 {
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555555;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 26px;
+  margin-bottom: 16px;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+  font-weight: 600;
+}
+
+.article-body ol h3 {
+  margin-top: 0;
+}
+
+.article-body ol p {
+  margin-bottom: 0;
+  font-weight: 300;
+}
+
+.article-body li {
+  margin-bottom: 6px;
+}
+
+.article-image {
+  margin: 10px 0 40px;
+}
+
+.article-body .article-closing {
+  margin-top: 40px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 34px;
+  color: #666666;
+}
+
+/* Title area of the "All Aviation News" page */
+.page-banner {
+  max-width: none;
+  width: 100%;
+  padding: 50px 5% 60px;
+  background-color: #eaeaea;
+}
+
+.all-articles {
+  margin-top: 60px;
+}
+
+.all-articles .featured-story {
+  margin-top: 0;
+}
+
+.all-articles .news-box {
+  margin-top: 40px;
+}
+
+
+/* ---------- Article pages, featured story: tablets and phones ---------- */
+@media (max-width: 1200px) {
+  .featured-story {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .featured-story img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .article-top h1,
+  .page-banner h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  .article-summary {
+    font-size: 17px;
+    line-height: 26px;
+  }
+
+  .article-hero {
+    margin-top: 40px;
+  }
+
+  .article-body {
+    margin-top: 40px;
+  }
+
+  .article-body .article-intro {
+    font-size: 19px;
+  }
+
+  .featured-story {
+    padding: 20px;
+  }
+
+  .featured-text h3 {
+    font-size: 22px;
+  }
+}
